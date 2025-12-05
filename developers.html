@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Developers - FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <button class="hamburger-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          text-decoration: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+      <button class="back-btn" onclick="history.back()">← Back</button>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-menu">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Browse</a>
+      <a href="watchlist.html">My Watchlist</a>
+      <a href="downloads.html">Downloads</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="account.html">Account</a>
+      <a href="settings.html">Settings</a>
+      <a href="payments.html">Payments</a>
+      <a href="subscription.html">Subscription</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="help-center.html">Help Center</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="sidebar-overlay"></div>
+
+    <!-- Page Content -->
+    <section class="page-section">
+      <div class="page-container">
+        <h1 class="page-title">For Developers</h1>
+
+        <div class="page-content">
+          <h2>Developer Resources</h2>
+          <p>
+            Build amazing applications with FLIXWAVE APIs. We provide
+            comprehensive developer resources to help you integrate FLIXWAVE
+            content and features into your applications.
+          </p>
+
+          <h2>API Documentation</h2>
+          <p>
+            Access our complete API documentation including endpoints,
+            authentication, and code examples for all supported programming
+            languages.
+          </p>
+
+          <h3>Available APIs</h3>
+          <ul>
+            <li>
+              <strong>Content API:</strong> Search and retrieve movies, shows,
+              and metadata
+            </li>
+            <li>
+              <strong>User API:</strong> Manage user accounts, preferences, and
+              watchlists
+            </li>
+            <li>
+              <strong>Streaming API:</strong> Handle playback and streaming
+              management
+            </li>
+            <li>
+              <strong>Analytics API:</strong> Track viewing behavior and user
+              engagement
+            </li>
+            <li>
+              <strong>Authentication API:</strong> Secure OAuth 2.0
+              authentication
+            </li>
+          </ul>
+
+          <h2>SDK Support</h2>
+          <p>We provide official SDKs for popular platforms:</p>
+          <ul>
+            <li>JavaScript / TypeScript</li>
+            <li>Python</li>
+            <li>Java</li>
+            <li>Swift (iOS)</li>
+            <li>Kotlin (Android)</li>
+          </ul>
+
+          <h2>Getting Started</h2>
+          <ol>
+            <li>Sign up for a developer account</li>
+            <li>Create an application and get API credentials</li>
+            <li>Review the API documentation</li>
+            <li>Integrate FLIXWAVE APIs into your application</li>
+            <li>Deploy and monitor your integration</li>
+          </ol>
+
+          <h2>Support & Community</h2>
+          <p>
+            Join our developer community for support, discussions, and best
+            practices.
+          </p>
+
+          <h2>Contact Developer Relations</h2>
+          <p>
+            <strong>Email:</strong> developers@flixwave.com<br />
+            <strong>Documentation:</strong>
+            <a href="api-documentation.html">View Full API Docs</a>
+          </p>
+
+          <p class="last-updated">Last updated: December 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="faq.html" class="footer-link">FAQ</a>
+            <a href="investor-relations.html" class="footer-link"
+              >Investor Relations</a
+            >
+            <a href="privacy.html" class="footer-link">Privacy</a>
+            <a href="speed-test.html" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="help-center.html" class="footer-link">Help Center</a>
+            <a href="jobs.html" class="footer-link">Jobs</a>
+            <a href="cookie-preferences.html" class="footer-link"
+              >Cookie Preferences</a
+            >
+            <a href="legal-notices.html" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="account.html" class="footer-link">Account</a>
+            <a href="ways-to-watch.html" class="footer-link">Ways to Watch</a>
+            <a href="corporate-information.html" class="footer-link"
+              >Corporate Information</a
+            >
+            <a href="only-on-flixwave.html" class="footer-link"
+              >Only on FlixWave</a
+            >
+          </div>
+          <div class="footer-column">
+            <a href="media-center.html" class="footer-link">Media Center</a>
+            <a href="terms-of-use.html" class="footer-link">Terms of Use</a>
+            <a href="contact-us.html" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

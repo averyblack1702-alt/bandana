@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Documentation - FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <button class="hamburger-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          text-decoration: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+      <button class="back-btn" onclick="history.back()">← Back</button>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-menu">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Browse</a>
+      <a href="watchlist.html">My Watchlist</a>
+      <a href="downloads.html">Downloads</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="account.html">Account</a>
+      <a href="settings.html">Settings</a>
+      <a href="payments.html">Payments</a>
+      <a href="subscription.html">Subscription</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="help-center.html">Help Center</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="sidebar-overlay"></div>
+
+    <!-- Page Content -->
+    <section class="page-section">
+      <div class="page-container">
+        <h1 class="page-title">API Documentation</h1>
+
+        <div class="page-content">
+          <h2>FLIXWAVE API Reference</h2>
+          <p>
+            Complete technical reference for FLIXWAVE REST APIs. This
+            documentation provides details on authentication, endpoints,
+            parameters, and response formats.
+          </p>
+
+          <h2>Authentication</h2>
+          <p>
+            All API requests require authentication using OAuth 2.0 or API keys.
+          </p>
+          <ul>
+            <li>
+              <strong>OAuth 2.0:</strong> Recommended for applications with user
+              access
+            </li>
+            <li><strong>API Key:</strong> For server-to-server applications</li>
+          </ul>
+
+          <h2>Base URL</h2>
+          <pre
+            style="
+              background: rgba(0, 0, 0, 0.3);
+              padding: 12px;
+              border-radius: 6px;
+              overflow-x: auto;
+            "
+          >
+https://api.flixwave.com/v1</pre
+          >
+
+          <h2>Endpoints Overview</h2>
+
+          <h3>Movies</h3>
+          <ul>
+            <li><code>GET /movies</code> - List movies with filters</li>
+            <li><code>GET /movies/:id</code> - Get movie details</li>
+            <li><code>GET /movies/search</code> - Search movies</li>
+          </ul>
+
+          <h3>Shows</h3>
+          <ul>
+            <li><code>GET /shows</code> - List TV shows</li>
+            <li><code>GET /shows/:id</code> - Get show details</li>
+            <li><code>GET /shows/:id/episodes</code> - Get show episodes</li>
+          </ul>
+
+          <h3>Users</h3>
+          <ul>
+            <li><code>GET /users/profile</code> - Get user profile</li>
+            <li><code>GET /users/watchlist</code> - Get user's watchlist</li>
+            <li><code>POST /users/watchlist</code> - Add to watchlist</li>
+            <li>
+              <code>DELETE /users/watchlist/:id</code> - Remove from watchlist
+            </li>
+          </ul>
+
+          <h3>Streaming</h3>
+          <ul>
+            <li><code>GET /stream/:id</code> - Get streaming URL</li>
+            <li><code>POST /watch/start</code> - Log watch session start</li>
+            <li><code>POST /watch/stop</code> - Log watch session end</li>
+          </ul>
+
+          <h2>Rate Limiting</h2>
+          <p>
+            API requests are limited to 1000 requests per hour per API key.
+            Requests exceeding this limit will receive a 429 Too Many Requests
+            response.
+          </p>
+
+          <h2>Response Formats</h2>
+          <p>
+            All responses are in JSON format. Successful requests return a 200
+            status code with the requested data.
+          </p>
+
+          <h2>Error Handling</h2>
+          <ul>
+            <li><strong>400:</strong> Bad Request - Invalid parameters</li>
+            <li><strong>401:</strong> Unauthorized - Authentication failed</li>
+            <li><strong>403:</strong> Forbidden - Access denied</li>
+            <li><strong>404:</strong> Not Found - Resource not found</li>
+            <li><strong>500:</strong> Server Error - Internal server error</li>
+          </ul>
+
+          <h2>Code Examples</h2>
+          <p>
+            Visit our developer portal for comprehensive code examples in
+            JavaScript, Python, Java, Swift, and Kotlin.
+          </p>
+
+          <h2>Support</h2>
+          <p>For API support and questions, contact: developers@flixwave.com</p>
+
+          <p class="last-updated">Last updated: December 2025</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="faq.html" class="footer-link">FAQ</a>
+            <a href="investor-relations.html" class="footer-link"
+              >Investor Relations</a
+            >
+            <a href="privacy.html" class="footer-link">Privacy</a>
+            <a href="speed-test.html" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="help-center.html" class="footer-link">Help Center</a>
+            <a href="jobs.html" class="footer-link">Jobs</a>
+            <a href="cookie-preferences.html" class="footer-link"
+              >Cookie Preferences</a
+            >
+            <a href="legal-notices.html" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="account.html" class="footer-link">Account</a>
+            <a href="ways-to-watch.html" class="footer-link">Ways to Watch</a>
+            <a href="corporate-information.html" class="footer-link"
+              >Corporate Information</a
+            >
+            <a href="only-on-flixwave.html" class="footer-link"
+              >Only on FlixWave</a
+            >
+          </div>
+          <div class="footer-column">
+            <a href="media-center.html" class="footer-link">Media Center</a>
+            <a href="terms-of-use.html" class="footer-link">Terms of Use</a>
+            <a href="contact-us.html" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

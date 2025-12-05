@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Set TMDB Key</title>
+</head>
+<body>
+    <h1>Setting TMDB API Key...</h1>
+    <script src='script.js'></script>
+    <script>
+        // Set the key for both pages
+        window.tmdb.setApiKey('index', 'b666ecca73a65210785a135c56a0db90');
+        window.tmdb.setApiKey('dashboard', 'b666ecca73a65210785a135c56a0db90');
+        
+        // Verify they're saved
+        console.log('Index key:', window.tmdb.getApiKey('index'));
+        console.log('Dashboard key:', window.tmdb.getApiKey('dashboard'));
+        
+        // Show confirmation
+        document.body.innerHTML = '<h1>? TMDB API Key saved!</h1><p>Keys set for both index and dashboard.</p><p><a href=" index.html\>Go to Index</a> | <a href=\dashboard.html\>Go to Dashboard</a></p>';
+ </script>
+ <style>
+ body { font-family: Arial; background: #0B0E14; color: white; padding: 40px; }
+ a { color: #00D9FF; text-decoration: none; margin: 0 10px; }
+ </style>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Payments — FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* Small page-specific styles to make the checkout look cleaner */
+      .checkout-card {
+        background: var(--bg-surface);
+        padding: 24px;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      }
+      .summary-line {
+        color: var(--text-secondary);
+        margin: 6px 0;
+      }
+      .summary-amount {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--accent-primary);
+        margin-top: 8px;
+      }
+      .actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .btn {
+        padding: 12px 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+        border: none;
+      }
+      .btn.secondary {
+        background: transparent;
+        border: 1px solid var(--accent-primary);
+        color: var(--accent-primary);
+      }
+      .btn.primary {
+        background: var(--accent-primary);
+        color: var(--text-primary);
+      }
+      .btn.primary:hover {
+        background: #3045ff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+          text-decoration: none;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+    </nav>
+
+    <button class="back-btn" aria-label="Go back">
+      <span class="back-arrow">←</span> Back
+    </button>
+
+    <main style="padding: 140px 20px 60px; max-width: 900px; margin: 0 auto">
+      <section style="max-width: 720px; margin: 0 auto">
+        <div class="checkout-card">
+          <h1 id="plan-title" style="margin: 0 0 6px 0">Checkout</h1>
+          <p id="plan-desc" class="auth-sub" style="margin: 0 0 12px 0">
+            Review your plan and complete payment.
+          </p>
+
+          <div
+            id="plan-summary"
+            style="margin: 8px 0; padding: 6px 2px; border-radius: 6px"
+          ></div>
+
+          <div class="actions">
+            <button id="change-plan" class="btn secondary">Change Plan</button>
+            <button id="pay-now" class="btn primary">Pay Now</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <script>
+      // Read selected plan from localStorage
+      const user = JSON.parse(localStorage.getItem("flixwave_user") || "null");
+      if (!user || !user.subscription) {
+        document.getElementById("plan-summary").innerText =
+          "No plan selected. Redirecting to plans...";
+        setTimeout(() => (window.location.href = "subscription.html"), 900);
+      } else {
+        const sub = user.subscription;
+        const planName = sub.plan || "Plan";
+        const price = sub.price || {};
+        const ngn = price.ngn || null;
+        const usd = price.usd || null;
+
+        document.getElementById(
+          "plan-title"
+        ).innerText = `Confirm — ${planName}`;
+        document.getElementById("plan-desc").innerText =
+          "Complete payment to activate your subscription.";
+
+        const summary = document.getElementById("plan-summary");
+        const ngnLine = ngn
+          ? `<div class="summary-line"><strong>Amount (NGN):</strong></div><div class="summary-amount">₦${new Intl.NumberFormat(
+              "en-NG"
+            ).format(ngn)}</div>`
+          : "";
+        const usdLine =
+          usd !== null
+            ? `<div class="summary-line"><strong>Amount (USD):</strong></div><div class="summary-line">$${Number(
+                usd
+              ).toFixed(2)}</div>`
+            : "";
+        summary.innerHTML = `<div style="font-weight:600; margin-bottom:8px">${planName} Plan</div>${ngnLine}${usdLine}`;
+
+        document
+          .getElementById("change-plan")
+          .addEventListener(
+            "click",
+            () => (window.location.href = "subscription.html")
+          );
+
+        document
+          .getElementById("pay-now")
+          .addEventListener("click", function () {
+            // Replace with your Paystack public key
+            const PAYSTACK_PUBLIC_KEY =
+              "pk_test_b33de592c2097fba271c93742120a7108940a316";
+
+            // Paystack expects amount in kobo for NGN (multiply by 100)
+            if (!ngn) {
+              showToast("Payment in NGN is required for this demo.");
+              return;
+            }
+
+            const handler = PaystackPop.setup({
+              key: PAYSTACK_PUBLIC_KEY,
+              email: user.email ? user.email : "customer@example.com",
+              amount: Math.round(ngn * 100),
+              currency: "NGN",
+              ref: "FW_" + Math.floor(Math.random() * 1000000000 + 1),
+              metadata: {
+                custom_fields: [
+                  {
+                    display_name: "Plan",
+                    variable_name: "plan_name",
+                    value: planName,
+                  },
+                ],
+              },
+              callback: function (response) {
+                // on successful payment
+                // save payment reference and mark as paid
+                user.subscription.payment = {
+                  reference: response.reference,
+                  paidAt: new Date().toISOString(),
+                  amount: { ngn: ngn, usd: usd },
+                };
+                user.subscription.active = true;
+                localStorage.setItem("flixwave_user", JSON.stringify(user));
+                showToast(
+                  "Payment successful. Reference: " + response.reference
+                );
+                // Redirect after success
+                window.location.href = "dashboard.html";
+              },
+              onClose: function () {
+                showToast("Payment window closed.");
+              },
+            });
+            handler.openIframe();
+          });
+      }
+    </script>
+    <script>
+      // Back button behavior for payments page
+      (function () {
+        const backBtn = document.querySelector(".back-btn");
+        if (!backBtn) return;
+        backBtn.addEventListener("click", function () {
+          try {
+            if (document.referrer) {
+              history.back();
+            } else {
+              window.location.href = "subscription.html";
+            }
+          } catch (e) {
+            window.location.href = "subscription.html";
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Watchlist — FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        background: var(--bg-main);
+        color: var(--text-primary);
+        margin: 0;
+      }
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 14, 20, 0.95),
+          rgba(11, 14, 20, 0.85)
+        );
+        border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 0 20px;
+        z-index: 40;
+        backdrop-filter: blur(4px);
+      }
+      .back-btn {
+        color: var(--accent-primary);
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .back-btn:hover {
+        color: #33ffff;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--accent-primary);
+        text-decoration: none;
+        letter-spacing: 1px;
+      }
+      .container {
+        margin-top: 80px;
+        padding: 40px 20px;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        min-height: calc(100vh - 80px);
+      }
+      .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 0 0 32px;
+        color: var(--text-primary);
+      }
+      .watchlist {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 300px;
+        text-align: center;
+        gap: 24px;
+      }
+      .muted {
+        font-size: 16px;
+        color: var(--text-secondary);
+        margin: 0;
+      }
+      .watchlist-actions {
+        display: flex;
+        gap: 12px;
+      }
+      .browse-btn {
+        background: var(--accent-primary);
+        color: #000;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.2s;
+      }
+      .browse-btn:hover {
+        background: #33ffff;
+        transform: scale(1.05);
+      }
+      .watchlist-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+        width: 100%;
+      }
+      .watchlist-card {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 217, 255, 0.05),
+          rgba(255, 66, 102, 0.03)
+        );
+        border: 1px solid rgba(0, 217, 255, 0.1);
+        border-radius: 8px;
+        overflow: hidden;
+        transition: all 0.3s;
+        cursor: pointer;
+      }
+      .watchlist-card:hover {
+        border-color: rgba(0, 217, 255, 0.3);
+        transform: translateY(-4px);
+        box-shadow: 0 12px 24px rgba(0, 217, 255, 0.1);
+      }
+      .watchlist-card-img {
+        width: 100%;
+        height: 280px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+      .watchlist-card-img::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(0, 0, 0, 0.7) 100%
+        );
+      }
+      .watchlist-card-info {
+        padding: 16px;
+        position: relative;
+      }
+      .watchlist-card-title {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0 0 8px;
+        color: var(--text-primary);
+      }
+      .watchlist-card-meta {
+        font-size: 12px;
+        color: var(--text-secondary);
+        margin: 0 0 12px;
+      }
+      .watchlist-card-remove {
+        background: rgba(255, 66, 102, 0.2);
+        border: 1px solid rgba(255, 66, 102, 0.4);
+        color: #ff4266;
+        padding: 6px 12px;
+        border-radius: 4px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        width: 100%;
+        font-weight: 600;
+      }
+      .watchlist-card-remove:hover {
+        background: rgba(255, 66, 102, 0.3);
+        border-color: rgba(255, 66, 102, 0.6);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="back-btn" href="dashboard.html">← Back</a>
+      <a
+        class="logo"
+        href="index.html"
+        style="
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+          text-decoration: none;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title">Watchlist</h1>
+
+      <section class="watchlist" id="watchlistContainer">
+        <p class="muted">You haven't added anything to your watchlist yet.</p>
+        <div class="watchlist-actions">
+          <a href="browse.html" class="browse-btn">Browse Titles</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="#" class="footer-link">FAQ</a>
+            <a href="#" class="footer-link">Investor Relations</a>
+            <a href="#" class="footer-link">Privacy</a>
+            <a href="#" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Help Center</a>
+            <a href="#" class="footer-link">Jobs</a>
+            <a href="#" class="footer-link">Cookie Preferences</a>
+            <a href="#" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Account</a>
+            <a href="#" class="footer-link">Ways to Watch</a>
+            <a href="#" class="footer-link">Corporate Information</a>
+            <a href="#" class="footer-link">Only on FlixWave</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Media Center</a>
+            <a href="#" class="footer-link">Terms of Use</a>
+            <a href="#" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // Load and display watchlist
+      function loadWatchlist() {
+        let watchlist = [];
+        try {
+          const stored = localStorage.getItem("flixwave_watchlist");
+          watchlist = stored ? JSON.parse(stored) : [];
+        } catch (e) {
+          watchlist = [];
+        }
+
+        const container = document.getElementById("watchlistContainer");
+
+        if (!watchlist || watchlist.length === 0) {
+          container.innerHTML = `
+            <p class="muted">You haven't added anything to your watchlist yet.</p>
+            <div class="watchlist-actions">
+              <a href="browse.html" class="browse-btn">Browse Titles</a>
+            </div>
+          `;
+          return;
+        }
+
+        // Display watchlist grid
+        let html = '<div class="watchlist-grid">';
+        watchlist.forEach((movie, idx) => {
+          const posterImg =
+            movie.img || "https://picsum.photos/200/300?random=" + idx;
+          html += `
+            <div class="watchlist-card">
+              <div class="watchlist-card-img" style="background-image: url('${posterImg}')"></div>
+              <div class="watchlist-card-info">
+                <h3 class="watchlist-card-title">${movie.title}</h3>
+                <div class="watchlist-card-meta">
+                  ${movie.year ? `<span>${movie.year}</span>` : ""}
+                  ${
+                    movie.rating
+                      ? `<span> • ⭐ ${movie.rating.toFixed(1)}</span>`
+                      : ""
+                  }
+                </div>
+                <button class="watchlist-card-remove" onclick="removeFromWatchlist(${idx})">
+                  Remove
+                </button>
+              </div>
+            </div>
+          `;
+        });
+        html += "</div>";
+        container.innerHTML = html;
+      }
+
+      function removeFromWatchlist(index) {
+        let watchlist = [];
+        try {
+          const stored = localStorage.getItem("flixwave_watchlist");
+          watchlist = stored ? JSON.parse(stored) : [];
+        } catch (e) {
+          watchlist = [];
+        }
+
+        if (index >= 0 && index < watchlist.length) {
+          const removed = watchlist[index];
+          watchlist.splice(index, 1);
+          localStorage.setItem("flixwave_watchlist", JSON.stringify(watchlist));
+
+          // Show toast and reload
+          const toast = document.createElement("div");
+          toast.style.cssText =
+            "position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.9); color: white; padding: 12px 20px; border-radius: 6px; z-index: 10000;";
+          toast.textContent = `Removed "${removed.title}" from watchlist`;
+          document.body.appendChild(toast);
+          setTimeout(() => {
+            toast.remove();
+            loadWatchlist();
+          }, 1500);
+        }
+      }
+
+      // Load watchlist on page load
+      document.addEventListener("DOMContentLoaded", loadWatchlist);
+    </script>
+  </body>
+</html>

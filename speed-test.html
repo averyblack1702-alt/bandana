@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Speed Test - FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <button class="hamburger-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          text-decoration: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+      <button class="back-btn" onclick="history.back()">← Back</button>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-menu">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Browse</a>
+      <a href="watchlist.html">My Watchlist</a>
+      <a href="downloads.html">Downloads</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="account.html">Account</a>
+      <a href="settings.html">Settings</a>
+      <a href="payments.html">Payments</a>
+      <a href="subscription.html">Subscription</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="help-center.html">Help Center</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="sidebar-overlay"></div>
+
+    <!-- Page Content -->
+    <section class="page-section">
+      <div class="page-container">
+        <h1 class="page-title">Speed Test</h1>
+
+        <div class="page-content">
+          <h2>Test Your Internet Speed</h2>
+          <p>
+            Use this tool to check if your internet connection is fast enough to
+            stream FlixWave content without buffering.
+          </p>
+
+          <div class="speed-test-container">
+            <div class="speed-indicator">
+              <div class="speed-gauge">
+                <div class="gauge-needle"></div>
+              </div>
+              <p class="speed-value">0 Mbps</p>
+            </div>
+
+            <button class="speed-test-btn" onclick="startSpeedTest()">
+              Start Speed Test
+            </button>
+
+            <div class="speed-results" style="display: none">
+              <h3>Test Results</h3>
+              <p>
+                <strong>Download Speed:</strong>
+                <span id="download-speed">--</span> Mbps
+              </p>
+              <p>
+                <strong>Upload Speed:</strong>
+                <span id="upload-speed">--</span> Mbps
+              </p>
+              <p><strong>Ping:</strong> <span id="ping">--</span> ms</p>
+              <p class="status-message" id="status-message"></p>
+            </div>
+          </div>
+
+          <h3>Recommended Speeds</h3>
+          <div class="recommendations">
+            <div class="rec-item">
+              <h4>SD Quality</h4>
+              <p>3 Mbps minimum</p>
+            </div>
+            <div class="rec-item">
+              <h4>HD Quality</h4>
+              <p>5 Mbps minimum</p>
+            </div>
+            <div class="rec-item">
+              <h4>4K Ultra HD</h4>
+              <p>25 Mbps minimum</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="faq.html" class="footer-link">FAQ</a>
+            <a href="investor-relations.html" class="footer-link"
+              >Investor Relations</a
+            >
+            <a href="privacy.html" class="footer-link">Privacy</a>
+            <a href="speed-test.html" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="help-center.html" class="footer-link">Help Center</a>
+            <a href="jobs.html" class="footer-link">Jobs</a>
+            <a href="cookie-preferences.html" class="footer-link"
+              >Cookie Preferences</a
+            >
+            <a href="legal-notices.html" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="account.html" class="footer-link">Account</a>
+            <a href="ways-to-watch.html" class="footer-link">Ways to Watch</a>
+            <a href="corporate-information.html" class="footer-link"
+              >Corporate Information</a
+            >
+            <a href="only-on-flixwave.html" class="footer-link"
+              >Only on FlixWave</a
+            >
+          </div>
+          <div class="footer-column">
+            <a href="media-center.html" class="footer-link">Media Center</a>
+            <a href="terms-of-use.html" class="footer-link">Terms of Use</a>
+            <a href="contact-us.html" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      function startSpeedTest() {
+        const resultsDiv = document.querySelector(".speed-results");
+        resultsDiv.style.display = "block";
+
+        // Simulate speed test
+        setTimeout(() => {
+          document.getElementById("download-speed").textContent = (
+            Math.random() * 50 +
+            10
+          ).toFixed(2);
+          document.getElementById("upload-speed").textContent = (
+            Math.random() * 20 +
+            5
+          ).toFixed(2);
+          document.getElementById("ping").textContent = (
+            Math.random() * 30 +
+            5
+          ).toFixed(0);
+
+          const downloadSpeed = parseFloat(
+            document.getElementById("download-speed").textContent
+          );
+          const statusMsg = document.getElementById("status-message");
+
+          if (downloadSpeed >= 25) {
+            statusMsg.textContent =
+              "✓ Great! Your connection is perfect for 4K streaming.";
+            statusMsg.style.color = "#00D9FF";
+          } else if (downloadSpeed >= 5) {
+            statusMsg.textContent =
+              "✓ Good! Your connection supports HD streaming.";
+            statusMsg.style.color = "#00D9FF";
+          } else if (downloadSpeed >= 3) {
+            statusMsg.textContent =
+              "✓ Acceptable! Your connection supports SD streaming.";
+            statusMsg.style.color = "#FF6B35";
+          } else {
+            statusMsg.textContent =
+              "✗ Your connection may be too slow for smooth streaming.";
+            statusMsg.style.color = "#FF6B35";
+          }
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>

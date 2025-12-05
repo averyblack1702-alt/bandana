@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Downloads — FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        background: var(--bg-main);
+        color: var(--text-primary);
+        margin: 0;
+      }
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        background: linear-gradient(
+          180deg,
+          rgba(11, 14, 20, 0.95),
+          rgba(11, 14, 20, 0.85)
+        );
+        border-bottom: 1px solid rgba(0, 217, 255, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 0 20px;
+        z-index: 40;
+        backdrop-filter: blur(4px);
+      }
+      .back-btn {
+        color: var(--accent-primary);
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      .back-btn:hover {
+        color: #33ffff;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 18px;
+        color: var(--accent-primary);
+        text-decoration: none;
+        letter-spacing: 1px;
+      }
+      .container {
+        margin-top: 80px;
+        padding: 40px 20px;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+        min-height: calc(100vh - 80px);
+      }
+      .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        margin: 0 0 32px;
+        color: var(--text-primary);
+      }
+      .downloads {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 300px;
+        text-align: center;
+        gap: 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 217, 255, 0.02),
+          rgba(255, 66, 102, 0.02)
+        );
+        border: 1px solid rgba(0, 217, 255, 0.08);
+        border-radius: 12px;
+        padding: 40px 20px;
+      }
+      .muted {
+        font-size: 16px;
+        color: var(--text-secondary);
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="back-btn" href="dashboard.html">← Back</a>
+      <a
+        class="logo"
+        href="index.html"
+        style="
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+          text-decoration: none;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+    </header>
+
+    <main class="container">
+      <h1 class="page-title">Downloads</h1>
+
+      <section class="downloads">
+        <p class="muted">
+          No downloads yet. Use the app to save titles for offline viewing.
+        </p>
+      </section>
+    </main>
+
+    <!-- Shared footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="#" class="footer-link">FAQ</a>
+            <a href="#" class="footer-link">Investor Relations</a>
+            <a href="#" class="footer-link">Privacy</a>
+            <a href="#" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Help Center</a>
+            <a href="#" class="footer-link">Jobs</a>
+            <a href="#" class="footer-link">Cookie Preferences</a>
+            <a href="#" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Account</a>
+            <a href="#" class="footer-link">Ways to Watch</a>
+            <a href="#" class="footer-link">Corporate Information</a>
+            <a href="#" class="footer-link">Only on FlixWave</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Media Center</a>
+            <a href="#" class="footer-link">Terms of Use</a>
+            <a href="#" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

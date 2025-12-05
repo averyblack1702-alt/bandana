@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Browse — FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .browse-hero {
+        padding: 100px 20px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .browse-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+      }
+      /* Small local button style to match site CTA without using global get-started handler */
+      .browse-btn {
+        padding: 10px 16px;
+        background-color: var(--accent-primary);
+        color: var(--text-primary);
+        border: none;
+        font-weight: 700;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .browse-btn.secondary {
+        background: transparent;
+        border: 1px solid var(--accent-primary);
+        color: var(--accent-primary);
+      }
+      /* Styled search input for browse page */
+      .browse-input {
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        font-weight: 600;
+        outline: none;
+        transition: box-shadow 0.18s ease, border-color 0.18s ease,
+          transform 0.08s ease;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+        min-width: 260px;
+        max-width: 100%;
+      }
+      .browse-input::placeholder {
+        color: var(--text-secondary);
+        font-weight: 500;
+      }
+      .browse-input:focus {
+        border-color: rgba(var(--accent-rgb, 0, 122, 255), 1);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+        transform: translateY(-1px);
+      }
+
+      @media (max-width: 640px) {
+        .browse-input {
+          width: 100%;
+          min-width: 0;
+        }
+        .browse-btn {
+          padding: 8px 12px;
+        }
+      }
+      .browse-card {
+        background: var(--bg-surface);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .browse-poster {
+        width: 100%;
+        aspect-ratio: 2/3;
+        background-size: cover;
+        background-position: center;
+      }
+      .browse-meta {
+        padding: 8px;
+        color: var(--text-secondary);
+        font-size: 13px;
+      }
+      .load-info {
+        color: var(--text-secondary);
+        margin-top: 8px;
+      }
+      .loader {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background: var(--accent-primary);
+        border-radius: 50%;
+        animation: blink 1s infinite;
+      }
+      @keyframes blink {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.25;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+          text-decoration: none;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+    </nav>
+
+    <button
+      class="back-btn"
+      aria-label="Go back"
+      style="position: fixed; top: 18px; left: 18px; z-index: 1200"
+    >
+      ← Back
+    </button>
+
+    <main class="browse-hero">
+      <h1 id="browseTitle">Browse</h1>
+      <p class="auth-sub">
+        Showing results for <strong id="browseGenre">all</strong>. This page
+        will fetch many results (up to ~3000) — it may take a while.
+      </p>
+
+      <div>
+        <div
+          id="controls"
+          style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"
+        >
+          <input
+            id="browseSearch"
+            class="browse-input"
+            placeholder="Search movies or enter genre (e.g. Action, Drama)"
+            style="width: 360px; max-width: 60%"
+          />
+          <button id="searchBtn" class="browse-btn">Search</button>
+          <button id="startFetch" class="browse-btn">Start Loading</button>
+          <button
+            id="loadAll"
+            class="browse-btn secondary"
+            title="Load up to ~3000 items"
+          >
+            Load All (~3k)
+          </button>
+          <button
+            id="stopFetch"
+            class="browse-btn secondary"
+            style="
+              display: none;
+              background: transparent;
+              border: 1px solid var(--accent-primary);
+              color: var(--accent-primary);
+            "
+          >
+            Stop
+          </button>
+          <span class="load-info" id="loadInfo"></span>
+        </div>
+
+        <div id="browseGrid" class="browse-grid"></div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      (function () {
+        function getQueryParam(n) {
+          const p = new URLSearchParams(window.location.search);
+          return p.get(n) || "";
+        }
+        function getApiKey() {
+          return window.tmdb && window.tmdb.getApiKey
+            ? window.tmdb.getApiKey()
+            : null;
+        }
+
+        const genre = getQueryParam("genre") || "popular";
+        const grid = document.getElementById("browseGrid");
+        const loadInfo = document.getElementById("loadInfo");
+        const startBtn = document.getElementById("startFetch");
+        const stopBtn = document.getElementById("stopFetch");
+        const searchBtn = document.getElementById("searchBtn");
+        const searchInput = document.getElementById("browseSearch");
+        const loadAllBtn = document.getElementById("loadAll");
+        const backBtn = document.querySelector(".back-btn");
+
+        document.getElementById("browseGenre").innerText = genre;
+        document.getElementById("browseTitle").innerText = `${genre} — Browse`;
+        if (searchInput) searchInput.value = genre === "popular" ? "" : genre;
+
+        const key = getApiKey();
+        if (!key) loadInfo.innerText = "TMDB API key not available";
+
+        const genreMap = {
+          action: 28,
+          adventure: 12,
+          animation: 16,
+          cartoon: 16,
+          anime: 16,
+          comedy: 35,
+          crime: 80,
+          documentary: 99,
+          drama: 18,
+          family: 10751,
+          fantasy: 14,
+          horror: 27,
+          romance: 10749,
+          "sci-fi": 878,
+          scifi: 878,
+          tv: null,
+          hollywood: null,
+          upcoming: null,
+        };
+        const tvGenreMap = {
+          action: 10759,
+          "action & adventure": 10759,
+          animation: 16,
+          comedy: 35,
+          crime: 80,
+          documentary: 99,
+          drama: 18,
+          family: 10751,
+          kids: 10762,
+          reality: 10764,
+          mystery: 9648,
+          "sci-fi": 10765,
+          scifi: 10765,
+        };
+
+        function normalizeGenreLabel(l) {
+          if (!l) return "";
+          const s = l.trim().toLowerCase();
+          if (s.includes("sci")) return "sci-fi";
+          if (s.includes("tv")) return "tv";
+          if (s.includes("hollywood")) return "hollywood";
+          if (s.includes("upcoming")) return "upcoming";
+          return s;
+        }
+
+        let abort = false,
+          desiredCap = 50,
+          currentPage = 0,
+          pagesCap = 50,
+          loadingPage = false,
+          totalPages = 0,
+          activeMode = "discover",
+          _scrollHandler = null;
+
+        function makeCard(m) {
+          const c = document.createElement("div");
+          c.className = "browse-card";
+          const p = document.createElement("div");
+          p.className = "browse-poster";
+          if (m && m.poster_path)
+            p.style.backgroundImage = `url('https://image.tmdb.org/t/p/w342${m.poster_path}')`;
+          else
+            p.style.background =
+              "linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03))";
+          const mt = document.createElement("div");
+          mt.className = "browse-meta";
+          mt.innerHTML = `<div style="font-weight:700;color:var(--text-primary)">${
+            m.title || m.name || "Untitled"
+          }</div><div>${m.release_date || m.first_air_date || ""}</div>`;
+          c.appendChild(p);
+          c.appendChild(mt);
+          return c;
+        }
+
+        async function searchByTitle(q, page) {
+          const k = getApiKey();
+          if (!k) throw new Error("No key");
+          const url = `https://api.themoviedb.org/3/search/multi?api_key=${encodeURIComponent(
+            k
+          )}&query=${encodeURIComponent(q)}&page=${page}&include_adult=false`;
+          const r = await fetch(url);
+          if (!r.ok) throw new Error("Search failed");
+          return await r.json();
+        }
+
+        async function fetchPage(q, page) {
+          const k = getApiKey();
+          if (!k) throw new Error("No key");
+          const nq = normalizeGenreLabel(q);
+          const id = genreMap[nq];
+          const vid = tvGenreMap[nq];
+          let url;
+          if (id && !q.toLowerCase().includes("tv")) {
+            url = `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(
+              k
+            )}&with_genres=${id}&page=${page}&sort_by=popularity.desc`;
+          } else if (vid) {
+            url = `https://api.themoviedb.org/3/discover/tv?api_key=${encodeURIComponent(
+              k
+            )}&with_genres=${vid}&page=${page}&sort_by=popularity.desc`;
+          } else if (nq === "hollywood") {
+            url = `https://api.themoviedb.org/3/discover/movie?api_key=${encodeURIComponent(
+              k
+            )}&with_original_language=en&page=${page}&sort_by=popularity.desc`;
+          } else if (nq === "upcoming") {
+            url = `https://api.themoviedb.org/3/movie/upcoming?api_key=${encodeURIComponent(
+              k
+            )}&page=${page}`;
+          } else if (nq === "tv") {
+            url = `https://api.themoviedb.org/3/discover/tv?api_key=${encodeURIComponent(
+              k
+            )}&page=${page}&sort_by=popularity.desc`;
+          } else {
+            const qe = encodeURIComponent(q);
+            url = `https://api.themoviedb.org/3/search/movie?api_key=${encodeURIComponent(
+              k
+            )}&query=${qe}&page=${page}`;
+          }
+          const r = await fetch(url);
+          if (!r.ok) throw new Error("Fetch failed");
+          return await r.json();
+        }
+
+        function attachScroll(q) {
+          if (_scrollHandler) return;
+          _scrollHandler = async () => {
+            const nb =
+              window.innerHeight + window.scrollY >=
+              document.body.offsetHeight - 900;
+            if (nb && !loadingPage && currentPage < pagesCap && !abort)
+              await loadNextPage(q);
+          };
+          window.addEventListener("scroll", _scrollHandler);
+        }
+
+        function detachScroll() {
+          if (_scrollHandler) {
+            window.removeEventListener("scroll", _scrollHandler);
+            _scrollHandler = null;
+          }
+        }
+
+        async function loadNextPage(q) {
+          if (loadingPage || currentPage >= pagesCap) return false;
+          loadingPage = true;
+          const next = currentPage + 1;
+          loadInfo.innerText = `Loading page ${next}...`;
+          try {
+            let res =
+              activeMode === "title"
+                ? await searchByTitle(q, next).catch(() => null)
+                : await fetchPage(q, next).catch(() => null);
+            if (res && res.results) {
+              res.results.forEach((m) => grid.appendChild(makeCard(m)));
+              currentPage = next;
+              if (res.total_pages) totalPages = res.total_pages;
+              if (totalPages && currentPage >= Math.min(totalPages, pagesCap)) {
+                detachScroll();
+                loadInfo.innerText = `Loaded ${currentPage} pages.`;
+                stopBtn.style.display = "none";
+                startBtn.style.display = "inline-flex";
+              }
+              return true;
+            }
+          } catch (e) {
+            console.error(e);
+          } finally {
+            loadingPage = false;
+          }
+          return false;
+        }
+
+        async function startLoading(qo) {
+          const q = qo || getQueryParam("genre") || "popular";
+          if (!getApiKey()) {
+            loadInfo.innerText = "No TMDB key";
+            return;
+          }
+          abort = false;
+          startBtn.style.display = "none";
+          stopBtn.style.display = "inline-flex";
+          loadInfo.innerText = "Initializing...";
+          currentPage = 0;
+          pagesCap = desiredCap;
+          loadingPage = false;
+          detachScroll();
+          try {
+            const t = await searchByTitle(q, 1).catch(() => null);
+            if (t && t.total_results && t.total_results > 0) {
+              activeMode = "title";
+              totalPages = t.total_pages || 1;
+              const pp = t.results ? t.results.length : 20;
+              const pn = Math.ceil(3000 / pp);
+              pagesCap = Math.min(totalPages, Math.min(pn, desiredCap));
+              loadInfo.innerText = `Found ${t.total_results} results — loading...`;
+              t.results.forEach((m) => grid.appendChild(makeCard(m)));
+              currentPage = 1;
+              attachScroll(q);
+              return;
+            }
+            const f = await fetchPage(q, 1);
+            activeMode = "discover";
+            totalPages = f.total_pages || 1;
+            const pp = f.results ? f.results.length : 20;
+            const pn = Math.ceil(3000 / pp);
+            pagesCap = Math.min(totalPages || pn, Math.min(pn, desiredCap));
+            loadInfo.innerText = `Found ${
+              f.total_results || "many"
+            } results...`;
+            f.results.forEach((m) => grid.appendChild(makeCard(m)));
+            currentPage = 1;
+            attachScroll(q);
+          } catch (e) {
+            console.error(e);
+            loadInfo.innerText = "Error loading results.";
+          }
+        }
+
+        startBtn.addEventListener("click", () => {
+          desiredCap = 50;
+          startLoading();
+        });
+        stopBtn.addEventListener("click", () => {
+          abort = true;
+          detachScroll();
+          stopBtn.style.display = "none";
+          startBtn.style.display = "inline-flex";
+          loadInfo.innerText = "Stopped.";
+        });
+        searchBtn.addEventListener("click", () => {
+          desiredCap = 50;
+          const q =
+            searchInput && searchInput.value ? searchInput.value.trim() : "";
+          if (!q) {
+            showToast && showToast("Enter a search term");
+            searchInput && searchInput.focus();
+            return;
+          }
+          grid.innerHTML = "";
+          loadInfo.innerText = "";
+          history.replaceState(
+            null,
+            "",
+            `${location.pathname}?genre=${encodeURIComponent(q)}`
+          );
+          document.getElementById("browseGenre").innerText = q;
+          document.getElementById("browseTitle").innerText = `${q} — Browse`;
+          startLoading(q);
+        });
+        loadAllBtn &&
+          loadAllBtn.addEventListener("click", () => {
+            desiredCap = 150;
+            grid.innerHTML = "";
+            const q =
+              searchInput && searchInput.value
+                ? searchInput.value.trim()
+                : genre;
+            document.getElementById("browseGenre").innerText = q;
+            document.getElementById("browseTitle").innerText = `${q} — Browse`;
+            startLoading(q);
+          });
+        searchInput &&
+          searchInput.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") searchBtn.click();
+          });
+        backBtn &&
+          backBtn.addEventListener("click", () => {
+            try {
+              const r = document.referrer;
+              const s = r ? new URL(r).origin === location.origin : false;
+              if (s && history.length > 1) {
+                history.back();
+                return;
+              }
+              if (history.length > 1) {
+                history.back();
+                return;
+              }
+              window.location.href = "dashboard.html";
+            } catch (e) {
+              window.location.href = "dashboard.html";
+            }
+          });
+
+        if (genre && genre !== "popular" && getApiKey())
+          setTimeout(() => startLoading(), 260);
+      })();
+    </script>
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="#" class="footer-link">FAQ</a
+            ><a href="#" class="footer-link">Investor Relations</a
+            ><a href="#" class="footer-link">Privacy</a
+            ><a href="#" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Help Center</a
+            ><a href="#" class="footer-link">Jobs</a
+            ><a href="#" class="footer-link">Cookie Preferences</a
+            ><a href="#" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Account</a
+            ><a href="#" class="footer-link">Ways to Watch</a
+            ><a href="#" class="footer-link">Corporate Information</a
+            ><a href="#" class="footer-link">Only on FlixWave</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Media Center</a
+            ><a href="#" class="footer-link">Terms of Use</a
+            ><a href="#" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

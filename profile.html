@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Profile — FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+          text-decoration: none;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+    </nav>
+
+    <main class="profile-page">
+      <div class="profile-card">
+        <h1>Profile</h1>
+        <p class="auth-sub">Your account details are shown below.</p>
+
+        <div style="margin-top: 14px">
+          <div class="profile-row">
+            <div class="profile-label">Email</div>
+            <div id="userEmail" class="profile-value">—</div>
+          </div>
+
+          <div class="profile-row">
+            <div class="profile-label">Plan</div>
+            <div id="userPlan" class="profile-value">—</div>
+          </div>
+
+          <div class="profile-row">
+            <div class="profile-label">Amount</div>
+            <div id="userAmount" class="profile-value">—</div>
+          </div>
+          <div class="profile-row">
+            <div class="profile-label">Amount (USD)</div>
+            <div id="userAmountUsd" class="profile-value">—</div>
+          </div>
+
+          <div class="profile-row">
+            <div class="profile-label">Status</div>
+            <div id="userStatus" class="profile-value">—</div>
+          </div>
+
+          <div class="profile-row">
+            <div class="profile-label">Time Remaining</div>
+            <div id="userRemaining" class="profile-value">—</div>
+          </div>
+
+          <div class="profile-actions">
+            <button id="backToApp" class="btn-profile secondary">Back</button>
+            <button id="manageSubscriptionBtn" class="btn-profile secondary">
+              Manage
+            </button>
+            <button id="logoutBtn" class="btn-profile primary">Log out</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      // Populate user info (no hamburger)
+      const user = JSON.parse(localStorage.getItem("flixwave_user") || "null");
+      if (user) {
+        document.getElementById("userEmail").innerText = user.email || "—";
+        if (user.subscription) {
+          document.getElementById("userPlan").innerText =
+            user.subscription.plan || "—";
+          const amt =
+            user.subscription.price && user.subscription.price.ngn
+              ? "₦" +
+                new Intl.NumberFormat("en-NG").format(
+                  user.subscription.price.ngn
+                )
+              : "—";
+          document.getElementById("userAmount").innerText = amt;
+
+          // show USD amount if available
+          const usdAmt =
+            user.subscription.price && user.subscription.price.usd !== undefined
+              ? `$${Number(user.subscription.price.usd).toFixed(2)}`
+              : "—";
+          const usdEl = document.getElementById("userAmountUsd");
+          if (usdEl) usdEl.innerText = usdAmt;
+
+          // Compute subscription status and remaining time
+          try {
+            const statusObj = window.computeSubscriptionStatus(user) || {
+              status: "No subscription yet",
+            };
+            const statusEl = document.getElementById("userStatus");
+            const remEl = document.getElementById("userRemaining");
+            statusEl.innerText = statusObj.status || "No subscription yet";
+
+            const manageBtn = document.getElementById("manageSubscriptionBtn");
+            const setManage = (text, cls, href) => {
+              if (!manageBtn) return;
+              manageBtn.innerText = text;
+              manageBtn.className = cls || "btn-profile secondary";
+              manageBtn.onclick = () => {
+                if (href) window.location.href = href;
+              };
+            };
+
+            if (
+              statusObj.status === "Active" &&
+              typeof statusObj.remainingDays === "number"
+            ) {
+              const nextBilling = statusObj.nextBillingISO
+                ? new Date(statusObj.nextBillingISO)
+                : null;
+              const nextStr = nextBilling
+                ? ` (next billing: ${nextBilling.toLocaleDateString()})`
+                : "";
+              remEl.innerText = `${statusObj.remainingDays} day(s) remaining${nextStr}`;
+              // Manage -> payments for active subscriptions
+              setManage("Manage", "btn-profile secondary", "payments.html");
+            } else if (
+              statusObj.status === "On Free Trial" &&
+              typeof statusObj.remainingDays === "number"
+            ) {
+              const trialEnds = statusObj.trialEndsISO
+                ? new Date(statusObj.trialEndsISO)
+                : null;
+              const dateStr = trialEnds
+                ? ` (ends ${trialEnds.toLocaleDateString()})`
+                : "";
+              remEl.innerText = `${statusObj.remainingDays} day(s) remaining in trial${dateStr}`;
+              // Offer to go to payments (upgrade) while on trial
+              setManage("Upgrade", "btn-profile primary", "payments.html");
+            } else if (statusObj.status === "Expired") {
+              // show when it expired (if nextBilling available show expired date)
+              if (statusObj.nextBillingISO) {
+                const d = new Date(statusObj.nextBillingISO);
+                remEl.innerText = `Subscription expired on ${d.toLocaleDateString()}`;
+              } else {
+                remEl.innerText = "Subscription expired";
+              }
+              // make Renew prominent
+              setManage("Renew", "btn-profile primary", "payments.html");
+            } else {
+              remEl.innerText = "No subscription yet";
+              setManage(
+                "Subscribe",
+                "btn-profile primary",
+                "subscription.html"
+              );
+            }
+          } catch (e) {
+            // Fallback
+            document.getElementById("userStatus").innerText =
+              "No subscription yet";
+            document.getElementById("userRemaining").innerText = "—";
+            const manageBtn = document.getElementById("manageSubscriptionBtn");
+            if (manageBtn) manageBtn.innerText = "Subscribe";
+          }
+        }
+      }
+
+      document.getElementById("logoutBtn").addEventListener("click", () => {
+        localStorage.removeItem("flixwave_user");
+        window.location.href = "index.html";
+      });
+
+      document
+        .getElementById("backToApp")
+        .addEventListener(
+          "click",
+          () => (window.location.href = "subscription.html")
+        );
+    </script>
+  </body>
+</html>

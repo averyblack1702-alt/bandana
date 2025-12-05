@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="auth-page">
+    <nav class="navbar">
+      <a
+        href="index.html"
+        class="logo"
+        style="
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+          text-decoration: none;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+      <a href="login.html" class="sign-in-btn">Sign In</a>
+    </nav>
+
+    <button class="back-btn" aria-label="Go back">
+      <span class="back-arrow">←</span> Back
+    </button>
+
+    <main class="auth-container">
+      <div class="auth-box">
+        <h1>Create Your Account</h1>
+        <p class="auth-sub">
+          Join FlixWave and start watching unlimited movies and shows.
+        </p>
+        <form class="auth-form" id="signup-form">
+          <label class="sr-only" for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            class="email-input"
+            placeholder="Email address"
+            required
+          />
+
+          <label class="sr-only" for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            class="password-input"
+            placeholder="Create a password"
+            required
+            minlength="6"
+          />
+
+          <label class="sr-only" for="password-confirm">Confirm Password</label>
+          <input
+            id="password-confirm"
+            type="password"
+            class="password-input"
+            placeholder="Confirm password"
+            required
+            minlength="6"
+          />
+
+          <button type="submit" class="get-started-btn">Sign Up</button>
+        </form>
+        <p class="auth-note">
+          Already a member?
+          <a href="login.html" style="color: var(--accent-primary)"
+            >Sign in now.</a
+          >
+        </p>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+      document
+        .getElementById("signup-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value.trim();
+          const passwordConfirm = document
+            .getElementById("password-confirm")
+            .value.trim();
+
+          if (!email || !password || !passwordConfirm) {
+            showToast("Please fill in all fields.");
+            return;
+          }
+          if (password !== passwordConfirm) {
+            showToast("Passwords do not match.");
+            return;
+          }
+          if (password.length < 6) {
+            showToast("Password must be at least 6 characters.");
+            return;
+          }
+
+          // Store user in localStorage (simple auth simulation)
+          localStorage.setItem(
+            "flixwave_user",
+            JSON.stringify({
+              email: email,
+              signupTime: new Date().toISOString(),
+            })
+          );
+          showToast(`Account created! Welcome to FlixWave, ${email}`, {
+            onClose: () => {},
+          });
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 700);
+        });
+
+      const backBtn = q(".back-btn");
+      if (backBtn) {
+        backBtn.addEventListener("click", function () {
+          try {
+            if (document.referrer) {
+              history.back();
+            } else {
+              window.location.href = "index.html";
+            }
+          } catch (e) {
+            window.location.href = "index.html";
+          }
+        });
+      }
+    </script>
+    <!-- Footer (shared) -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="#" class="footer-link">FAQ</a>
+            <a href="#" class="footer-link">Investor Relations</a>
+            <a href="#" class="footer-link">Privacy</a>
+            <a href="#" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Help Center</a>
+            <a href="#" class="footer-link">Jobs</a>
+            <a href="#" class="footer-link">Cookie Preferences</a>
+            <a href="#" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Account</a>
+            <a href="#" class="footer-link">Ways to Watch</a>
+            <a href="#" class="footer-link">Corporate Information</a>
+            <a href="#" class="footer-link">Only on FlixWave</a>
+          </div>
+          <div class="footer-column">
+            <a href="#" class="footer-link">Media Center</a>
+            <a href="#" class="footer-link">Terms of Use</a>
+            <a href="#" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ways to Watch - FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <button class="hamburger-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          text-decoration: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+      <button class="back-btn" onclick="history.back()">← Back</button>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-menu">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Browse</a>
+      <a href="watchlist.html">My Watchlist</a>
+      <a href="downloads.html">Downloads</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="account.html">Account</a>
+      <a href="settings.html">Settings</a>
+      <a href="payments.html">Payments</a>
+      <a href="subscription.html">Subscription</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="help-center.html">Help Center</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="sidebar-overlay"></div>
+
+    <!-- Page Content -->
+    <section class="page-section">
+      <div class="page-container">
+        <h1 class="page-title">Ways to Watch</h1>
+
+        <div class="page-content">
+          <h2>Watch FlixWave Anywhere, Anytime</h2>
+          <p>
+            FlixWave is available on a wide range of devices. Stream your
+            favorite shows and movies wherever you are.
+          </p>
+
+          <h3>Smart TVs & Streaming Devices</h3>
+          <div class="devices-grid">
+            <div class="device-card">
+              <div class="device-icon">📺</div>
+              <h4>Smart TVs</h4>
+              <p>Samsung, LG, Sony, Hisense, and more</p>
+            </div>
+            <div class="device-card">
+              <div class="device-icon">🎮</div>
+              <h4>Gaming Consoles</h4>
+              <p>PlayStation 5, Xbox Series X/S, Nintendo Switch</p>
+            </div>
+            <div class="device-card">
+              <div class="device-icon">📱</div>
+              <h4>Chromecast</h4>
+              <p>Cast from phone to any TV</p>
+            </div>
+            <div class="device-card">
+              <div class="device-icon">🍎</div>
+              <h4>Apple TV</h4>
+              <p>Apple TV 4K and Apple TV HD</p>
+            </div>
+            <div class="device-card">
+              <div class="device-icon">🎛️</div>
+              <h4>Blu-ray Players</h4>
+              <p>Modern Blu-ray players with internet connection</p>
+            </div>
+            <div class="device-card">
+              <div class="device-icon">📡</div>
+              <h4>Other Devices</h4>
+              <p>Fire TV, Roku, NOW TV, and more</p>
+            </div>
+          </div>
+
+          <h3>Mobile Devices</h3>
+          <div class="devices-grid">
+            <div class="device-card">
+              <div class="device-icon">📱</div>
+              <h4>iPhone & iPad</h4>
+              <p>Download the FlixWave app from the App Store</p>
+            </div>
+            <div class="device-card">
+              <div class="device-icon">🤖</div>
+              <h4>Android Phones & Tablets</h4>
+              <p>Download the FlixWave app from Google Play</p>
+            </div>
+          </div>
+
+          <h3>Computers & Laptops</h3>
+          <div class="devices-grid">
+            <div class="device-card">
+              <div class="device-icon">💻</div>
+              <h4>Windows PC</h4>
+              <p>Download app or use web browser</p>
+            </div>
+            <div class="device-card">
+              <div class="device-icon">🖥️</div>
+              <h4>Mac</h4>
+              <p>Download app or use web browser</p>
+            </div>
+            <div class="device-card">
+              <div class="device-icon">🐧</div>
+              <h4>Linux</h4>
+              <p>Access via web browser (Chrome, Firefox)</p>
+            </div>
+          </div>
+
+          <h3>Supported Browsers</h3>
+          <ul>
+            <li>Google Chrome (latest version)</li>
+            <li>Mozilla Firefox (latest version)</li>
+            <li>Safari (version 10+)</li>
+            <li>Microsoft Edge (latest version)</li>
+          </ul>
+
+          <h3>Offline Viewing</h3>
+          <p>
+            Download select movies and shows to watch offline on mobile devices.
+            Downloads are available on the FlixWave app for iOS and Android.
+          </p>
+
+          <h3>Technical Requirements</h3>
+          <ul>
+            <li>Stable internet connection (3 Mbps minimum)</li>
+            <li>Compatible device with updated software</li>
+            <li>For 4K: 25 Mbps connection, compatible device required</li>
+            <li>JavaScript enabled in your browser</li>
+          </ul>
+
+          <h3>Get the App</h3>
+          <p>Download the FlixWave app for the best experience:</p>
+          <div class="app-links">
+            <button class="app-btn">📲 Download iOS App</button>
+            <button class="app-btn">🤖 Download Android App</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="faq.html" class="footer-link">FAQ</a>
+            <a href="investor-relations.html" class="footer-link"
+              >Investor Relations</a
+            >
+            <a href="privacy.html" class="footer-link">Privacy</a>
+            <a href="speed-test.html" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="help-center.html" class="footer-link">Help Center</a>
+            <a href="jobs.html" class="footer-link">Jobs</a>
+            <a href="cookie-preferences.html" class="footer-link"
+              >Cookie Preferences</a
+            >
+            <a href="legal-notices.html" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="account.html" class="footer-link">Account</a>
+            <a href="ways-to-watch.html" class="footer-link">Ways to Watch</a>
+            <a href="corporate-information.html" class="footer-link"
+              >Corporate Information</a
+            >
+            <a href="only-on-flixwave.html" class="footer-link"
+              >Only on FlixWave</a
+            >
+          </div>
+          <div class="footer-column">
+            <a href="media-center.html" class="footer-link">Media Center</a>
+            <a href="terms-of-use.html" class="footer-link">Terms of Use</a>
+            <a href="contact-us.html" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

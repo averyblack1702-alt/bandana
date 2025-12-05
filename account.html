@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Account - FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <button class="hamburger-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          text-decoration: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+      <button class="back-btn" onclick="history.back()">← Back</button>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-menu">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Browse</a>
+      <a href="watchlist.html">My Watchlist</a>
+      <a href="downloads.html">Downloads</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="account.html">Account</a>
+      <a href="settings.html">Settings</a>
+      <a href="payments.html">Payments</a>
+      <a href="subscription.html">Subscription</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="help-center.html">Help Center</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="sidebar-overlay"></div>
+
+    <!-- Page Content -->
+    <section class="page-section">
+      <div class="page-container">
+        <h1 class="page-title">Your Account</h1>
+
+        <div class="page-content">
+          <h2>Account Management</h2>
+          <p>
+            Manage your FlixWave account settings, subscription, profiles, and
+            preferences from here.
+          </p>
+
+          <h3>Account Information</h3>
+          <div class="account-section">
+            <div class="info-item">
+              <strong>Email:</strong> <span>user@example.com</span>
+              <button class="action-btn">Change Email</button>
+            </div>
+            <div class="info-item">
+              <strong>Password:</strong> <span>••••••••</span>
+              <button class="action-btn">Change Password</button>
+            </div>
+            <div class="info-item">
+              <strong>Phone:</strong> <span>+234 (0) 123 456 7890</span>
+              <button class="action-btn">Update Phone</button>
+            </div>
+          </div>
+
+          <h3>Subscription & Billing</h3>
+          <div class="account-section">
+            <div class="info-item">
+              <strong>Current Plan:</strong> <span>Premium - ₦5,000/month</span>
+              <button class="action-btn">Change Plan</button>
+            </div>
+            <div class="info-item">
+              <strong>Next Billing Date:</strong> <span>January 15, 2026</span>
+              <button class="action-btn">View Billing</button>
+            </div>
+            <div class="info-item">
+              <strong>Payment Method:</strong> <span>Visa ending in 4242</span>
+              <button class="action-btn">Update Payment</button>
+            </div>
+          </div>
+
+          <h3>Manage Profiles</h3>
+          <p>
+            Create and manage viewing profiles for different family members.
+          </p>
+          <div class="profiles-grid">
+            <div class="profile-card">
+              <div class="profile-avatar">👤</div>
+              <p><strong>Main Profile</strong></p>
+              <button class="action-btn">Edit</button>
+            </div>
+            <div class="profile-card">
+              <div class="profile-avatar">👧</div>
+              <p><strong>Kids Profile</strong></p>
+              <button class="action-btn">Edit</button>
+            </div>
+            <div class="profile-card">
+              <div class="profile-avatar">👨</div>
+              <p><strong>Partner Profile</strong></p>
+              <button class="action-btn">Edit</button>
+            </div>
+            <div class="profile-card add-profile">
+              <div class="profile-avatar">➕</div>
+              <p><strong>Add Profile</strong></p>
+              <button class="action-btn">Create</button>
+            </div>
+          </div>
+
+          <h3>Privacy & Security</h3>
+          <div class="account-section">
+            <div class="info-item">
+              <strong>Two-Factor Authentication:</strong> <span>Disabled</span>
+              <button class="action-btn">Enable 2FA</button>
+            </div>
+            <div class="info-item">
+              <strong>Download History:</strong> <span>Available</span>
+              <button class="action-btn">Request Data</button>
+            </div>
+            <div class="info-item">
+              <strong>Active Devices:</strong> <span>3 devices</span>
+              <button class="action-btn">Manage Devices</button>
+            </div>
+          </div>
+
+          <h3>Preferences</h3>
+          <div class="account-section">
+            <div class="info-item">
+              <strong>Email Notifications:</strong> <span>Enabled</span>
+              <button class="action-btn">Configure</button>
+            </div>
+            <div class="info-item">
+              <strong>Language:</strong> <span>English</span>
+              <button class="action-btn">Change</button>
+            </div>
+            <div class="info-item">
+              <strong>Autoplay:</strong> <span>Enabled</span>
+              <button class="action-btn">Toggle</button>
+            </div>
+          </div>
+
+          <h3>Account Actions</h3>
+          <div class="account-actions">
+            <button class="action-btn danger">Cancel Subscription</button>
+            <button class="action-btn danger">Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="faq.html" class="footer-link">FAQ</a>
+            <a href="investor-relations.html" class="footer-link"
+              >Investor Relations</a
+            >
+            <a href="privacy.html" class="footer-link">Privacy</a>
+            <a href="speed-test.html" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="help-center.html" class="footer-link">Help Center</a>
+            <a href="jobs.html" class="footer-link">Jobs</a>
+            <a href="cookie-preferences.html" class="footer-link"
+              >Cookie Preferences</a
+            >
+            <a href="legal-notices.html" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="account.html" class="footer-link">Account</a>
+            <a href="ways-to-watch.html" class="footer-link">Ways to Watch</a>
+            <a href="corporate-information.html" class="footer-link"
+              >Corporate Information</a
+            >
+            <a href="only-on-flixwave.html" class="footer-link"
+              >Only on FlixWave</a
+            >
+          </div>
+          <div class="footer-column">
+            <a href="media-center.html" class="footer-link">Media Center</a>
+            <a href="terms-of-use.html" class="footer-link">Terms of Use</a>
+            <a href="contact-us.html" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In - FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page">
+    <nav class="navbar">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; height: 50px; width: auto; text-decoration: none;">
+          <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto;" />
+        </a>
+        <a href="auth.html" class="sign-in-btn">Sign Up</a>
+    </nav>
+
+    <button class="back-btn" aria-label="Go back"><span class="back-arrow">←</span> Back</button>
+
+    <main class="auth-container">
+        <div class="auth-box">
+            <h1>Sign In</h1>
+            <p class="auth-sub">Enter your email and password to access your account.</p>
+            <form class="auth-form" id="login-form">
+                <label class="sr-only" for="email">Email</label>
+                <input id="email" type="email" class="email-input" placeholder="Email address" required />
+
+                <label class="sr-only" for="password">Password</label>
+                <input id="password" type="password" class="password-input" placeholder="Password" required minlength="6" />
+
+                <button type="submit" class="get-started-btn">Sign In</button>
+            </form>
+            <p class="auth-note">New to FlixWave? <a href="auth.html" style="color: var(--accent-primary);">Sign up now.</a></p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (!email || !password) {
+                showToast('Please fill in all fields.');
+                return;
+            }
+
+            // Store user in localStorage (simple auth simulation)
+            localStorage.setItem('flixwave_user', JSON.stringify({ email: email, loginTime: new Date().toISOString() }));
+            showToast(`Welcome back! Signing in with ${email}`);
+            setTimeout(()=> window.location.href = 'dashboard.html', 700);
+        });
+
+        const backBtn = q('.back-btn');
+        if (backBtn) {
+            backBtn.addEventListener('click', function () {
+                try {
+                    if (document.referrer) {
+                        history.back();
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                } catch (e) {
+                    window.location.href = 'index.html';
+                }
+            });
+        }
+    </script>
+                }
+            });
+        }
+    </script>
+</body>
+</html>

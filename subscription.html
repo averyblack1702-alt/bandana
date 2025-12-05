@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Choose Your Plan - FLIXWAVE</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .subscription-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 20px;
+        background: var(--bg-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        padding-top: 160px; /* account for fixed navbar + back button */
+      }
+
+      .subscription-header {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .subscription-header h1 {
+        font-size: 2.5rem;
+        color: var(--text-primary);
+        margin-bottom: 15px;
+      }
+
+      .subscription-header p {
+        font-size: 1.1rem;
+        color: var(--text-secondary);
+      }
+
+      .plans-grid {
+        /* use flex so cards wrap nicely and remain centered */
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        justify-content: center;
+        margin-bottom: 50px;
+        width: 100%;
+        max-width: 1100px;
+      }
+
+      .plan-card {
+        background: var(--bg-surface);
+        border: 2px solid transparent;
+        border-radius: 8px;
+        padding: 24px 20px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        /* smaller sizing for compact layout */
+        flex: 1 1 260px;
+        max-width: 320px;
+        min-width: 220px;
+      }
+
+      .plan-card:hover {
+        border-color: var(--accent-primary);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(255, 95, 70, 0.2);
+      }
+
+      .plan-card.featured {
+        border-color: var(--accent-primary);
+        transform: scale(1.05);
+        box-shadow: 0 10px 40px rgba(255, 95, 70, 0.3);
+      }
+
+      .plan-card.featured::before {
+        content: "MOST POPULAR";
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--accent-primary);
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+      }
+
+      .plan-name {
+        font-size: 1.5rem;
+        color: var(--text-primary);
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+
+      .plan-price {
+        font-size: 2.5rem;
+        color: var(--accent-primary);
+        margin-bottom: 10px;
+        font-weight: bold;
+      }
+
+      .plan-price span {
+        font-size: 1rem;
+        color: var(--text-secondary);
+      }
+
+      .plan-duration {
+        color: var(--text-muted);
+        margin-bottom: 30px;
+        font-size: 0.9rem;
+      }
+
+      .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 30px 0;
+        text-align: left;
+      }
+
+      .plan-features li {
+        color: var(--text-secondary);
+        padding: 12px 0;
+        border-bottom: 1px solid var(--bg-input);
+        font-size: 0.95rem;
+      }
+
+      .plan-features li:last-child {
+        border-bottom: none;
+      }
+
+      .plan-features li::before {
+        content: "✓ ";
+        color: var(--accent-primary);
+        font-weight: bold;
+        margin-right: 10px;
+      }
+
+      .plan-button {
+        width: 100%;
+        padding: 14px 30px;
+        background: var(--accent-primary);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 30px;
+      }
+
+      .plan-button:hover {
+        background: #3045ff;
+        transform: scale(1.02);
+      }
+
+      .plan-card.featured .plan-button {
+        background: var(--accent-primary);
+      }
+
+      .plan-card.featured .plan-button:hover {
+        background: #3045ff;
+      }
+
+      .subscription-footer {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 30px;
+        border-top: 1px solid var(--bg-surface);
+      }
+
+      .subscription-footer p {
+        color: var(--text-secondary);
+        margin-bottom: 15px;
+      }
+
+      .subscription-footer a {
+        color: var(--accent-primary);
+        text-decoration: none;
+      }
+
+      .subscription-footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* back button styling moved to global `styles.css` to ensure consistent placement */
+
+      @media (max-width: 768px) {
+        .subscription-container {
+          padding: 40px 15px;
+          padding-top: 100px;
+        }
+
+        .subscription-header h1 {
+          font-size: 1.8rem;
+        }
+
+        .plans-grid {
+          justify-content: center;
+          gap: 20px;
+        }
+
+        .plan-card.featured {
+          transform: scale(1);
+        }
+
+        .plan-price {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body class="auth-page">
+    <nav class="navbar">
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+          text-decoration: none;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+      <a href="profile.html" class="profile-btn" title="Account">👤</a>
+    </nav>
+
+    <button class="back-btn" aria-label="Go back"><span>←</span> Back</button>
+
+    <div class="subscription-container">
+      <div class="subscription-header">
+        <h1>Choose Your Perfect Plan</h1>
+        <p>Start streaming your favorite movies and shows today</p>
+      </div>
+
+      <div class="plans-grid">
+        <!-- Basic Plan (₦2,500) -->
+        <div class="plan-card">
+          <div class="plan-name">Basic</div>
+          <div class="plan-price">
+            ₦2,500<span> &nbsp; (~$3.25/month)</span>
+          </div>
+          <div class="plan-duration">Billed monthly</div>
+          <ul class="plan-features">
+            <li>HD Streaming</li>
+            <li>Watch on 1 device</li>
+            <li>Ad-supported content</li>
+            <li>Access to full library</li>
+            <li>Cancel anytime</li>
+          </ul>
+          <button class="plan-button" onclick="selectPlan('Basic', 2500, 3.25)">
+            Choose Plan
+          </button>
+        </div>
+
+        <!-- Family Plan (Featured) - ₦10,000 -->
+        <div class="plan-card featured">
+          <div class="plan-name">Family</div>
+          <div class="plan-price">
+            ₦10,000<span> &nbsp; (~$13.00/month)</span>
+          </div>
+          <div class="plan-duration">Billed monthly</div>
+          <ul class="plan-features">
+            <li>4 screens at once</li>
+            <li>Family profiles</li>
+            <li>Offline downloads</li>
+            <li>No ads</li>
+            <li>Cancel anytime</li>
+          </ul>
+          <button
+            class="plan-button"
+            onclick="selectPlan('Family', 10000, 13.00)"
+          >
+            Choose Plan
+          </button>
+        </div>
+
+        <!-- Standard Plan (both NGN & USD) -->
+        <div class="plan-card">
+          <div class="plan-name">Standard</div>
+          <div class="plan-price">
+            ₦5,000<span> &nbsp; (~$6.50/month)</span>
+          </div>
+          <div class="plan-duration">Billed monthly</div>
+          <ul class="plan-features">
+            <li>Full HD (1080p) Streaming</li>
+            <li>Watch on 2 devices</li>
+            <li>No ads</li>
+            <li>Offline downloads</li>
+            <li>Cancel anytime</li>
+          </ul>
+          <button
+            class="plan-button"
+            onclick="selectPlan('Standard', 5000, 6.5)"
+          >
+            Choose Plan
+          </button>
+        </div>
+
+        <!-- Premium Plan (both NGN & USD) -->
+        <div class="plan-card">
+          <div class="plan-name">Premium</div>
+          <div class="plan-price">
+            ₦15,000<span> &nbsp; (~$19.50/month)</span>
+          </div>
+          <div class="plan-duration">Billed monthly</div>
+          <ul class="plan-features">
+            <li>4K Ultra HD Streaming</li>
+            <li>Watch on 4 devices</li>
+            <li>No ads</li>
+            <li>Offline downloads</li>
+            <li>Family sharing</li>
+            <li>Cancel anytime</li>
+          </ul>
+          <button
+            class="plan-button"
+            onclick="selectPlan('Premium', 15000, 19.5)"
+          >
+            Choose Plan
+          </button>
+        </div>
+      </div>
+
+      <div class="subscription-footer">
+        <p>
+          All plans include a 7-day free trial. Cancel anytime, no questions
+          asked.
+        </p>
+        <p><a href="index.html">Learn more about FLIXWAVE</a></p>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      function selectPlan(planName, priceNgn, priceUsd) {
+        const user = JSON.parse(localStorage.getItem("flixwave_user"));
+        if (!user) {
+          showToast("User information not found. Please sign up again.", {
+            onClose: () => {},
+          });
+          setTimeout(() => (window.location.href = "auth.html"), 800);
+          return;
+        }
+
+        // Store selected plan in localStorage with both currencies
+        // Default durations
+        let trialDays = 7;
+        let billingDays = 30;
+        // Customize per plan if desired
+        if (planName === "Family") {
+          trialDays = 14; // longer trial for family plan
+        }
+
+        user.subscription = {
+          plan: planName,
+          price: {
+            ngn: priceNgn,
+            usd: priceUsd,
+          },
+          selectedDate: new Date().toISOString(),
+          trialDays: trialDays,
+          billingDays: billingDays,
+        };
+        localStorage.setItem("flixwave_user", JSON.stringify(user));
+
+        const ngnFormatted = new Intl.NumberFormat("en-NG").format(priceNgn);
+        const usdFormatted = Number(priceUsd).toFixed(2);
+        showToast(
+          `Great choice! You've selected the ${planName} plan at ₦${ngnFormatted} (~$${usdFormatted}/month).`
+        );
+        setTimeout(() => (window.location.href = "payments.html"), 600);
+      }
+
+      // Back button handler
+      const backBtn = q(".back-btn");
+      if (backBtn) {
+        backBtn.addEventListener("click", function () {
+          try {
+            if (document.referrer) {
+              history.back();
+            } else {
+              window.location.href = "auth.html";
+            }
+          } catch (e) {
+            window.location.href = "auth.html";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings Test Guide - FlixWave</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        background: var(--bg-main);
+        color: var(--text-primary);
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          sans-serif;
+      }
+      .test-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+      .test-header {
+        text-align: center;
+        margin-bottom: 40px;
+        border-bottom: 2px solid rgba(0, 217, 255, 0.2);
+        padding-bottom: 20px;
+      }
+      .test-header h1 {
+        font-size: 28px;
+        margin: 0 0 8px;
+        color: var(--accent-primary);
+      }
+      .test-section {
+        background: rgba(0, 217, 255, 0.05);
+        border: 1px solid rgba(0, 217, 255, 0.1);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      .test-section h2 {
+        font-size: 18px;
+        margin: 0 0 12px;
+        color: var(--accent-primary);
+      }
+      .test-item {
+        background: rgba(255, 255, 255, 0.02);
+        border-left: 3px solid var(--accent-primary);
+        padding: 12px 16px;
+        margin-bottom: 12px;
+        border-radius: 4px;
+      }
+      .test-item strong {
+        color: var(--accent-primary);
+      }
+      .test-code {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(0, 217, 255, 0.2);
+        padding: 12px;
+        border-radius: 6px;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        overflow-x: auto;
+        margin: 8px 0;
+        color: #0f0;
+      }
+      .status-pass {
+        color: #4ade80;
+      }
+      .status-warning {
+        color: #facc15;
+      }
+      .status-fail {
+        color: #f87171;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="test-container">
+      <div class="test-header">
+        <h1>⚙️ FlixWave Settings Verification Guide</h1>
+        <p>Complete testing checklist for all features</p>
+      </div>
+
+      <!-- Section 1: localStorage and Subscription Flow -->
+      <div class="test-section">
+        <h2>1. Subscription Flow (localStorage)</h2>
+        <div class="test-item">
+          <strong>✓ Test selectPlan() Function</strong>
+          <p>
+            Navigate to <code>subscription.html</code> and select a plan (e.g.,
+            Basic).
+          </p>
+          <p>
+            Expected: Plan details stored in localStorage under
+            <code>flixwave_user.subscription</code>
+          </p>
+          <div class="test-code">
+            localStorage.getItem('flixwave_user')<br />
+            // Check: should show { subscription: { plan, price: { ngn, usd },
+            selectedDate, trialDays, billingDays } }
+          </div>
+        </div>
+        <div class="test-item">
+          <strong>✓ Test Plan Data Structure</strong>
+          <p>After selecting a plan, open DevTools Console and run:</p>
+          <div class="test-code">
+            let user = JSON.parse(localStorage.getItem('flixwave_user'));<br />
+            console.log(user.subscription);
+          </div>
+          <p>Expected output should include:</p>
+          <ul>
+            <li><code>plan</code>: Plan name (e.g., "Basic")</li>
+            <li><code>price.ngn</code>: Nigerian Naira amount (e.g., 2500)</li>
+            <li><code>price.usd</code>: USD equivalent (e.g., 3.25)</li>
+            <li><code>selectedDate</code>: ISO timestamp</li>
+            <li>
+              <code>trialDays</code>: Free trial length (default 7, Family plan
+              14)
+            </li>
+            <li><code>billingDays</code>: Billing cycle (default 30)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 2: Profile Page Display -->
+      <div class="test-section">
+        <h2>2. Profile Page Functionality</h2>
+        <div class="test-item">
+          <strong>✓ Test computeSubscriptionStatus()</strong>
+          <p>After selecting a plan, navigate to <code>profile.html</code></p>
+          <p>Expected to see:</p>
+          <ul>
+            <li><span class="status-pass">Plan name displayed</span></li>
+            <li>
+              <span class="status-pass"
+                >NGN amount with proper formatting (₦)</span
+              >
+            </li>
+            <li><span class="status-pass">USD amount with $ symbol</span></li>
+            <li><span class="status-pass">Status: "On Free Trial"</span></li>
+            <li>
+              <span class="status-pass"
+                >Remaining days in trial calculated correctly</span
+              >
+            </li>
+            <li>
+              <span class="status-pass"
+                >Trial end date shown in parentheses</span
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="test-item">
+          <strong>✓ Test Status Variations</strong>
+          <p>Test in DevTools with different scenarios:</p>
+          <div class="test-code">
+            // Scenario 1: Fresh plan selection (on trial)<br />
+            window.computeSubscriptionStatus(user)<br />
+            // Expected: { status: "On Free Trial", remainingDays: N, ... }
+          </div>
+          <div class="test-code">
+            // Scenario 2: Simulate paid and active<br />
+            user.subscription.active = true;<br />
+            user.subscription.payment = {<br />
+            &nbsp;&nbsp;reference: 'REF123',<br />
+            &nbsp;&nbsp;paidAt: new Date(Date.now() -
+            5*24*60*60*1000).toISOString(),<br />
+            &nbsp;&nbsp;amount: { ngn: 2500, usd: 3.25 }<br />
+            };<br />
+            window.computeSubscriptionStatus(user)<br />
+            // Expected: { status: "Active", remainingDays: 25, ... }
+          </div>
+        </div>
+        <div class="test-item">
+          <strong>✓ Test Manage/Renew Button States</strong>
+          <ul>
+            <li>
+              <span class="status-pass"
+                >On Free Trial → "Upgrade" button (goes to payments.html)</span
+              >
+            </li>
+            <li>
+              <span class="status-pass"
+                >Active subscription → "Manage" button</span
+              >
+            </li>
+            <li><span class="status-pass">Expired → "Renew" button</span></li>
+            <li>
+              <span class="status-pass"
+                >No subscription → "Subscribe" button (goes to
+                subscription.html)</span
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 3: Navigation -->
+      <div class="test-section">
+        <h2>3. Navigation & Menu</h2>
+        <div class="test-item">
+          <strong>✓ Test Hamburger Menu</strong>
+          <p>
+            On <code>dashboard.html</code>, click the hamburger menu (☰) button
+          </p>
+          <p>Expected to see sidebar with links to:</p>
+          <ul>
+            <li>Dashboard (active indicator)</li>
+            <li>Watchlist</li>
+            <li>Downloads</li>
+            <li>Settings</li>
+          </ul>
+          <p>Verify: No "Explore" link (should be removed)</p>
+        </div>
+        <div class="test-item">
+          <strong>✓ Test Back Button Navigation</strong>
+          <p>Navigate through pages and verify back buttons work:</p>
+          <ul>
+            <li>watchlist.html → Back to dashboard.html ✓</li>
+            <li>downloads.html → Back to dashboard.html ✓</li>
+            <li>settings.html → Back to dashboard.html ✓</li>
+            <li>profile.html → Back to subscription.html ✓</li>
+            <li>browse.html → Back to dashboard.html ✓</li>
+          </ul>
+        </div>
+        <div class="test-item">
+          <strong>✓ Test Profile Button Injection</strong>
+          <p>
+            Navigate to any page. Check if profile button appears in top-right
+            corner
+          </p>
+          <p>DevTools check:</p>
+          <div class="test-code">
+            document.querySelector('.profile-btn') !== null // Should be true on
+            all pages after login
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Footer -->
+      <div class="test-section">
+        <h2>4. Footer Functionality</h2>
+        <div class="test-item">
+          <strong>✓ Test Footer on All Pages</strong>
+          <p>Scroll to bottom of each page. Verify footer is present with:</p>
+          <ul>
+            <li>Newsletter CTA and email input</li>
+            <li>Links in grid format (FAQ, Help, Account, etc.)</li>
+            <li>Language selector (English/Français/Español)</li>
+            <li>FlixWave Nigeria branding</li>
+            <li>reCAPTCHA notice</li>
+          </ul>
+        </div>
+        <div class="test-item">
+          <strong>✓ Test Footer Email/GetStarted Button</strong>
+          <p>On pages with footer, enter email and click "Get Started"</p>
+          <p>Expected: Redirect to <code>auth.html?email=YOUR_EMAIL</code></p>
+        </div>
+      </div>
+
+      <!-- Section 5: Payment Flow -->
+      <div class="test-section">
+        <h2>5. Payment Flow (Client-side)</h2>
+        <div class="test-item">
+          <strong>✓ Test Payments Page Display</strong>
+          <p>After selecting plan, navigate to <code>payments.html</code></p>
+          <p>Expected to see:</p>
+          <ul>
+            <li>Plan name in title (e.g., "Confirm — Basic")</li>
+            <li>NGN amount displayed and formatted</li>
+            <li>USD equivalent shown</li>
+            <li>"Change Plan" and "Pay Now" buttons</li>
+          </ul>
+        </div>
+        <div class="test-item">
+          <strong>✓ Test Change Plan Button</strong>
+          <p>On payments.html, click "Change Plan"</p>
+          <p>Expected: Navigate back to subscription.html</p>
+        </div>
+        <div class="test-item">
+          <strong>✓ Test Payment Success (Simulated)</strong>
+          <p>
+            Note: Real Paystack integration requires API key. For testing, you
+            can manually simulate:
+          </p>
+          <div class="test-code">
+            // In console on payments.html:<br />
+            user = JSON.parse(localStorage.getItem('flixwave_user'));<br />
+            user.subscription.payment = {<br />
+            &nbsp;&nbsp;reference: 'TEST_REF_' + Date.now(),<br />
+            &nbsp;&nbsp;paidAt: new Date().toISOString(),<br />
+            &nbsp;&nbsp;amount: user.subscription.price<br />
+            };<br />
+            user.subscription.active = true;<br />
+            localStorage.setItem('flixwave_user', JSON.stringify(user));<br />
+            window.location.href = 'profile.html';
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 6: Settings Pages Styling -->
+      <div class="test-section">
+        <h2>6. Settings Pages Visual Check</h2>
+        <div class="test-item">
+          <strong>✓ Watchlist Page</strong>
+          <p>Navigate to <code>watchlist.html</code></p>
+          <ul>
+            <li>
+              <span class="status-pass">Header with back button and logo</span>
+            </li>
+            <li>
+              <span class="status-pass">Centered empty state message</span>
+            </li>
+            <li>
+              <span class="status-pass"
+                >"Browse Titles" button with accent color</span
+              >
+            </li>
+            <li>
+              <span class="status-pass">Proper spacing and typography</span>
+            </li>
+          </ul>
+        </div>
+        <div class="test-item">
+          <strong>✓ Downloads Page</strong>
+          <p>Navigate to <code>downloads.html</code></p>
+          <ul>
+            <li><span class="status-pass">Consistent header styling</span></li>
+            <li>
+              <span class="status-pass">Gradient bordered empty state</span>
+            </li>
+            <li><span class="status-pass">Offline viewing message</span></li>
+          </ul>
+        </div>
+        <div class="test-item">
+          <strong>✓ Settings Page</strong>
+          <p>Navigate to <code>settings.html</code></p>
+          <ul>
+            <li>
+              <span class="status-pass">Three interactive settings items</span>
+            </li>
+            <li>
+              <span class="status-pass"
+                >Hover effect with gradient and slide</span
+              >
+            </li>
+            <li>
+              <span class="status-pass"
+                >Proper max-width (800px) for focus</span
+              >
+            </li>
+            <li>
+              <span class="status-pass">Clean typography and spacing</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Section 7: Browser Console Checks -->
+      <div class="test-section">
+        <h2>7. Console/Script Verification</h2>
+        <div class="test-item">
+          <strong>✓ Check Global Functions Available</strong>
+          <p>Open DevTools Console and verify these functions exist:</p>
+          <div class="test-code">
+            typeof q === 'function' // Should be true<br />
+            typeof qAll === 'function' // Should be true<br />
+            typeof showToast === 'function' // Should be true<br />
+            typeof computeSubscriptionStatus === 'function' // Should be true<br />
+            typeof ensureProfileButton === 'function' // Should be true
+          </div>
+        </div>
+        <div class="test-item">
+          <strong>✓ No Console Errors</strong>
+          <p>Open DevTools → Console tab on each page</p>
+          <p>
+            Expected: <span class="status-pass">No red error messages</span>
+          </p>
+          <p>Minor warnings are OK (e.g., deprecation notices)</p>
+        </div>
+      </div>
+
+      <!-- Section 8: Data Persistence -->
+      <div class="test-section">
+        <h2>8. Data Persistence Tests</h2>
+        <div class="test-item">
+          <strong>✓ Test localStorage Persistence</strong>
+          <p>1. Select plan on subscription.html</p>
+          <p>2. Refresh the page (F5)</p>
+          <p>3. Navigate to profile.html</p>
+          <p>
+            Expected: <span class="status-pass">Plan data still displayed</span>
+          </p>
+        </div>
+        <div class="test-item">
+          <strong>✓ Test Logout Function</strong>
+          <p>On profile.html, click "Log out" button</p>
+          <p>Expected:</p>
+          <ul>
+            <li>Redirect to index.html</li>
+            <li>localStorage.flixwave_user removed</li>
+            <li>Profile button no longer visible on next page reload</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div
+        class="test-section"
+        style="
+          background: rgba(74, 222, 128, 0.05);
+          border-color: rgba(74, 222, 128, 0.2);
+        "
+      >
+        <h2 style="color: #4ade80">✓ Final Checklist</h2>
+        <div class="test-item">
+          <p><strong>All tests passing?</strong> You're good to deploy! 🚀</p>
+          <p>Core features verified:</p>
+          <ul>
+            <li>✓ localStorage subscription flow working</li>
+            <li>✓ Profile page displays correct status</li>
+            <li>✓ Navigation and hamburger menu functional</li>
+            <li>✓ All new pages styled and responsive</li>
+            <li>✓ Footer present on all pages</li>
+            <li>✓ Profile button injected site-wide</li>
+            <li>✓ No console errors</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

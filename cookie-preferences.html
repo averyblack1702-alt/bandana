@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Preferences - FlixWave</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <button class="hamburger-btn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a
+        href="dashboard.html"
+        class="logo"
+        style="
+          text-decoration: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          height: 50px;
+          width: auto;
+        "
+      >
+        <img src="logo.svg" alt="FLIXWAVE" style="height: 100%; width: auto" />
+      </a>
+      <button class="back-btn" onclick="history.back()">← Back</button>
+    </nav>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar-menu">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="browse.html">Browse</a>
+      <a href="watchlist.html">My Watchlist</a>
+      <a href="downloads.html">Downloads</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="account.html">Account</a>
+      <a href="settings.html">Settings</a>
+      <a href="payments.html">Payments</a>
+      <a href="subscription.html">Subscription</a>
+      <div class="sidebar-menu-divider"></div>
+      <a href="help-center.html">Help Center</a>
+      <a href="contact-us.html">Contact Us</a>
+      <a href="faq.html">FAQ</a>
+    </div>
+    <div class="sidebar-overlay"></div>
+
+    <!-- Page Content -->
+    <section class="page-section">
+      <div class="page-container">
+        <h1 class="page-title">Cookie Preferences</h1>
+
+        <div class="page-content">
+          <h2>Manage Your Cookie Settings</h2>
+          <p>
+            FlixWave uses cookies to enhance your experience, analyze usage, and
+            deliver personalized content. Manage your preferences below.
+          </p>
+
+          <div class="cookie-settings">
+            <div class="cookie-category">
+              <div class="cookie-header">
+                <input type="checkbox" id="essential" checked disabled />
+                <label for="essential">
+                  <strong>Essential Cookies</strong>
+                </label>
+              </div>
+              <p>
+                Required for core functionality such as authentication and
+                security. These cannot be disabled.
+              </p>
+            </div>
+
+            <div class="cookie-category">
+              <div class="cookie-header">
+                <input type="checkbox" id="performance" checked />
+                <label for="performance">
+                  <strong>Performance Cookies</strong>
+                </label>
+              </div>
+              <p>
+                Help us understand how you use FlixWave to improve performance
+                and user experience.
+              </p>
+            </div>
+
+            <div class="cookie-category">
+              <div class="cookie-header">
+                <input type="checkbox" id="functional" checked />
+                <label for="functional">
+                  <strong>Functional Cookies</strong>
+                </label>
+              </div>
+              <p>
+                Allow us to remember your preferences and provide personalized
+                features.
+              </p>
+            </div>
+
+            <div class="cookie-category">
+              <div class="cookie-header">
+                <input type="checkbox" id="advertising" checked />
+                <label for="advertising">
+                  <strong>Advertising Cookies</strong>
+                </label>
+              </div>
+              <p>
+                Used to display targeted advertisements and measure campaign
+                effectiveness.
+              </p>
+            </div>
+
+            <div class="cookie-buttons">
+              <button class="btn-accept" onclick="acceptAll()">
+                Accept All
+              </button>
+              <button class="btn-reject" onclick="rejectAll()">
+                Reject All
+              </button>
+              <button class="btn-save" onclick="savePreferences()">
+                Save Preferences
+              </button>
+            </div>
+          </div>
+
+          <h3>What are Cookies?</h3>
+          <p>
+            Cookies are small text files stored on your device when you visit
+            our website. They help us provide a better experience by remembering
+            your preferences and tracking site usage.
+          </p>
+
+          <h3>How Long Do Cookies Last?</h3>
+          <ul>
+            <li>
+              <strong>Session Cookies:</strong> Deleted when you close your
+              browser
+            </li>
+            <li>
+              <strong>Persistent Cookies:</strong> Remain on your device for a
+              set period (typically 1-2 years)
+            </li>
+          </ul>
+
+          <h3>Third-Party Cookies</h3>
+          <p>
+            We may allow trusted partners to place cookies on your device for
+            analytics and advertising purposes. You can control these through
+            your browser settings.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p class="footer-cta">
+          Ready to watch? Enter your email to create or restart your membership.
+        </p>
+        <div class="footer-email">
+          <input
+            type="email"
+            class="email-input footer-email-input"
+            placeholder="Email address"
+          />
+          <button class="get-started-btn footer-get-started">
+            Get Started <span class="arrow">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <a href="faq.html" class="footer-link">FAQ</a>
+            <a href="investor-relations.html" class="footer-link"
+              >Investor Relations</a
+            >
+            <a href="privacy.html" class="footer-link">Privacy</a>
+            <a href="speed-test.html" class="footer-link">Speed Test</a>
+          </div>
+          <div class="footer-column">
+            <a href="help-center.html" class="footer-link">Help Center</a>
+            <a href="jobs.html" class="footer-link">Jobs</a>
+            <a href="cookie-preferences.html" class="footer-link"
+              >Cookie Preferences</a
+            >
+            <a href="legal-notices.html" class="footer-link">Legal Notices</a>
+          </div>
+          <div class="footer-column">
+            <a href="account.html" class="footer-link">Account</a>
+            <a href="ways-to-watch.html" class="footer-link">Ways to Watch</a>
+            <a href="corporate-information.html" class="footer-link"
+              >Corporate Information</a
+            >
+            <a href="only-on-flixwave.html" class="footer-link"
+              >Only on FlixWave</a
+            >
+          </div>
+          <div class="footer-column">
+            <a href="media-center.html" class="footer-link">Media Center</a>
+            <a href="terms-of-use.html" class="footer-link">Terms of Use</a>
+            <a href="contact-us.html" class="footer-link">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-meta">
+            <select class="lang-select">
+              <option>English</option>
+              <option>Français</option>
+              <option>Español</option>
+            </select>
+            <p class="footer-country">FlixWave Nigeria</p>
+          </div>
+          <p class="footer-recaptcha">
+            This page is protected by Google reCAPTCHA to ensure you're not a
+            bot. <a href="#">Learn more</a>.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      function acceptAll() {
+        document.getElementById("performance").checked = true;
+        document.getElementById("functional").checked = true;
+        document.getElementById("advertising").checked = true;
+        alert("All cookies accepted!");
+      }
+
+      function rejectAll() {
+        document.getElementById("performance").checked = false;
+        document.getElementById("functional").checked = false;
+        document.getElementById("advertising").checked = false;
+        alert("Non-essential cookies rejected!");
+      }
+
+      function savePreferences() {
+        const preferences = {
+          essential: true,
+          performance: document.getElementById("performance").checked,
+          functional: document.getElementById("functional").checked,
+          advertising: document.getElementById("advertising").checked,
+        };
+        localStorage.setItem("cookiePreferences", JSON.stringify(preferences));
+        alert("Preferences saved successfully!");
+      }
+    </script>
+  </body>
+</html>
